@@ -1,0 +1,93 @@
+// アプリケーション設定
+const APP_CONFIG = {
+    // Google Maps設定
+    map: {
+        defaultCenter: { lat: 35.7295, lng: 139.7109 }, // 池袋駅
+        defaultZoom: 17,
+        mapTypeId: 'roadmap',
+        styles: [
+            {
+                featureType: 'poi.business',
+                elementType: 'labels',
+                stylers: [{ visibility: 'on' }] // 店舗情報を表示
+            }
+        ]
+    },
+    
+    // 視認エリア設定
+    viewArea: {
+        multiplier: 7, // 視認距離 = (幅 × 高さ) × 7
+        viewAngle: 120, // 視野角（度）
+        fillColor: '#2196F3',
+        fillOpacity: 0.3,
+        strokeColor: '#1976D2',
+        strokeOpacity: 0.8,
+        strokeWeight: 2,
+        selectedFillColor: '#4CAF50',
+        selectedStrokeColor: '#388E3C',
+        overlapFillColor: '#FF9800',
+        overlapStrokeColor: '#F57C00'
+    },
+    
+    // モニター設定
+    monitor: {
+        defaultWidth: 2000, // mm
+        defaultHeight: 1000, // mm
+        defaultDirection: 0 // 北向き
+    },
+    
+    // 障害物設定
+    obstacle: {
+        fillColor: '#424242',
+        fillOpacity: 0.6,
+        strokeColor: '#212121',
+        strokeOpacity: 0.8,
+        strokeWeight: 2,
+        editable: true,
+        draggable: true
+    },
+    
+    // 計算設定
+    calculation: {
+        gridSizes: [0.1, 0.15, 0.2], // メートル
+        defaultGridSize: 0.15,
+        maxGridCount: 2000000, // 200万グリッドまで
+        progressUpdateInterval: 100 // プログレス更新間隔（ミリ秒）
+    },
+    
+    // ローカルストレージ設定
+    storage: {
+        projectPrefix: 'dooh_project_',
+        settingsKey: 'dooh_settings',
+        maxProjects: 50
+    },
+    
+    // 出力設定
+    output: {
+        pdf: {
+            dpi: 330,
+            pageSize: 'A4',
+            orientation: 'landscape',
+            margins: {
+                top: 20,
+                bottom: 20,
+                left: 20,
+                right: 20
+            }
+        },
+        sheets: {
+            spreadsheetName: 'DOOH視認エリア計算結果',
+            sheetName: '計算結果'
+        }
+    },
+    
+    // UI設定
+    ui: {
+        animationDuration: 300,
+        toastDuration: 3000,
+        autoSaveInterval: 30000 // 30秒ごとに自動保存
+    }
+};
+
+// グローバルに公開
+window.APP_CONFIG = APP_CONFIG;

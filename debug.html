@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>Debug Config Loading</title>
+</head>
+<body>
+    <h1>Config Loading Debug</h1>
+    <div id="output"></div>
+    
+    <script>
+        const output = document.getElementById('output');
+        
+        function log(message) {
+            const p = document.createElement('p');
+            p.textContent = message;
+            output.appendChild(p);
+            console.log(message);
+        }
+        
+        // config.jsの読み込み前
+        log('Before loading config.js');
+        log('typeof google: ' + typeof google);
+        log('typeof APP_CONFIG: ' + typeof APP_CONFIG);
+    </script>
+    
+    <script src="js/config.js"></script>
+    
+    <script>
+        // config.jsの読み込み後
+        log('After loading config.js');
+        log('typeof google: ' + typeof google);
+        log('typeof APP_CONFIG: ' + typeof APP_CONFIG);
+        log('window.APP_CONFIG defined: ' + (window.APP_CONFIG !== undefined));
+        
+        if (window.APP_CONFIG) {
+            log('APP_CONFIG.map.defaultZoom: ' + APP_CONFIG.map.defaultZoom);
+        }
+        
+        // エラーハンドラー
+        window.onerror = function(msg, url, line, col, error) {
+            log('Error: ' + msg + ' at ' + url + ':' + line + ':' + col);
+            return false;
+        };
+    </script>
+</body>
+</html>

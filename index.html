@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOOH視認エリア計算ツール</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- ヘッダー -->
+        <header class="app-header">
+            <div class="header-left">
+                <h1 class="app-title">DOOH視認エリア計算ツール</h1>
+            </div>
+            <div class="header-center">
+                <div class="search-container">
+                    <input type="text" id="placeSearch" class="place-search" placeholder="場所を検索（例：池袋駅、東京タワー）">
+                    <button id="searchButton" class="search-button">検索</button>
+                </div>
+            </div>
+            <div class="header-right">
+                <button id="currentLocationBtn" class="btn btn-icon" title="現在地を表示">
+                    <span class="icon">📍</span>
+                </button>
+                <button id="clearAllBtn" class="btn btn-secondary">すべてクリア</button>
+                <button id="calculateBtn" class="btn btn-primary">エリア計算</button>
+            </div>
+        </header>
+
+        <!-- メインコンテンツ -->
+        <main class="app-main">
+            <!-- 地図エリア -->
+            <div id="map" class="map-container"></div>
+
+            <!-- サイドバー -->
+            <aside class="sidebar">
+                <!-- プロジェクト情報 -->
+                <section class="sidebar-section">
+                    <h2>プロジェクト情報</h2>
+                    <div class="project-info">
+                        <input type="text" id="projectName" class="input-field" placeholder="プロジェクト名">
+                        <button id="saveProjectBtn" class="btn btn-small">保存</button>
+                        <button id="loadProjectBtn" class="btn btn-small">読込</button>
+                    </div>
+                </section>
+
+                <!-- モニター一覧 -->
+                <section class="sidebar-section">
+                    <h2>モニター一覧</h2>
+                    <div id="monitorList" class="monitor-list">
+                        <p class="empty-state">モニターが配置されていません</p>
+                    </div>
+                </section>
+
+                <!-- 統計情報 -->
+                <section class="sidebar-section">
+                    <h2>統計情報</h2>
+                    <div class="stats-container">
+                        <div class="stat-item">
+                            <span class="stat-label">モニター数:</span>
+                            <span id="monitorCount" class="stat-value">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">合計視認エリア:</span>
+                            <span id="totalArea" class="stat-value">0 m²</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">計算精度:</span>
+                            <span id="accuracy" class="stat-value">±0.02 m²</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 設定 -->
+                <section class="sidebar-section">
+                    <h2>設定</h2>
+                    <div class="settings-container">
+                        <div class="setting-item">
+                            <label for="gridSize">グリッドサイズ:</label>
+                            <select id="gridSize" class="select-field">
+                                <option value="0.05">0.05m × 0.05m（超高精度）</option>
+                                <option value="0.1" selected>0.1m × 0.1m（高精度）</option>
+                                <option value="0.15">0.15m × 0.15m（標準）</option>
+                                <option value="0.2">0.2m × 0.2m（高速）</option>
+                            </select>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 操作説明 -->
+                <section class="sidebar-section">
+                    <h2>操作説明</h2>
+                    <div class="help-content">
+                        <p>• 地図をクリック: モニター配置</p>
+                        <p>• 扇形をドラッグ: 位置移動</p>
+                        <p>• 白い点をドラッグ: 角度調整</p>
+                        <p>• 右クリック: 編集メニュー</p>
+                        <p>• Shiftキー: 障害物描画</p>
+                    </div>
+                </section>
+            </aside>
+        </main>
+    </div>
+
+    <!-- モニター設定モーダル -->
+    <div id="monitorModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>モニター設定</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="monitorForm">
+                    <div class="form-group">
+                        <label for="monitorName">媒体名:</label>
+                        <input type="text" id="monitorName" class="input-field" placeholder="例: 池袋駅東口デジタルサイネージ">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="monitorWidth">幅 (m):</label>
+                            <input type="number" id="monitorWidth" class="input-field" min="0.1" step="0.1" value="2" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="monitorHeight">高さ (m):</label>
+                            <input type="number" id="monitorHeight" class="input-field" min="0.1" step="0.1" value="1" required>
+                        </div>
+                    </div>
+                    <div class="form-note">
+                        <p>※ 視認エリア半径 = (幅×高さ×7) m</p>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button id="cancelMonitorBtn" class="btn btn-secondary">キャンセル</button>
+                <button id="addMonitorBtn" class="btn btn-primary">追加</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/error-handler.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/Monitor.js"></script>
+    <script src="js/ViewArea.js"></script>
+    <script src="js/ObstacleManager.js"></script>
+    <script src="js/MapManager.js"></script>
+    <script src="js/IndoorControl.js"></script>
+    <script src="js/UIManager.js"></script>
+    <script src="js/ProjectManager.js"></script>
+    <script src="js/SearchManager.js"></script>
+    <script src="js/init.js"></script>
+
+    <!-- Google Maps API -->
+    <script async defer
+        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyABNL5vcekUcDw5sCDigh3FiQKPL7WoNC4&callback=initApp&libraries=geometry,places,drawing">
+    </script>
+</body>
+</html>

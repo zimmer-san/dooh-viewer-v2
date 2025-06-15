@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Config Test</title>
+</head>
+<body>
+    <h1>Config Test</h1>
+    <script src="js/config.js"></script>
+    <script>
+        console.log('APP_CONFIG:', window.APP_CONFIG);
+        if (window.APP_CONFIG) {
+            document.write('<p>APP_CONFIG loaded successfully</p>');
+        } else {
+            document.write('<p>APP_CONFIG not found</p>');
+        }
+    </script>
+</body>
+</html>
